@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "Guachinche El Diamante"
+version = "1.0.0"
+id = "artifacts/el-diamante"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 22094
+
+[services.development]
+run = "pnpm --filter @workspace/el-diamante run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/el-diamante", "run", "build" ]
+publicDir = "artifacts/el-diamante/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "22094"
+BASE_PATH = "/"
